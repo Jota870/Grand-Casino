@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Grand Royale Casino</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -182,6 +182,7 @@
                             <input type="number" id="roulette-bet" value="50" min="10" step="10">
                             <button class="action-btn" onclick="roulette.spin()">Girar Ruleta!</button>
                             <button class="action-btn btn-secondary" onclick="roulette.clearBets()">Limpiar Apuestas</button>
+                            <button class="action-btn btn-secondary" onclick="roulette.repeatBets()">Repetir</button>
                         </div>
                         <div class="roulette-board" id="roulette-board">
                            <!-- Generado por JS -->
@@ -297,6 +298,7 @@
                             <div id="texasholdem-action-area" class="hidden" style="display:flex; gap:10px;">
                                 <button class="action-btn" style="background:#e74c3c;" onclick="texasholdem.fold()">No Ir (Fold)</button>
                                 <button class="action-btn" style="background:#3498db;" onclick="texasholdem.checkCall()" id="texasholdem-call-btn">Pasar / Igualar</button>
+                                <input type="number" id="texasholdem-raise" min="1" step="1" value="50" aria-label="Cantidad a subir" style="width:100px;">
                                 <button class="action-btn" style="background:#2ecc71;" onclick="texasholdem.raise()">Subir (Raise)</button>
                             </div>
                         </div>
