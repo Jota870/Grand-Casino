@@ -259,7 +259,7 @@
             <section id="poker-game" class="view">
                 <button class="back-btn" onclick="app.showLobby()">← Volver al Lobby</button>
                 <div class="game-container vpoker-container">
-                    <h2>Texas Hold'em (Mesa de 4 Jugadores)</h2>
+                    <h2>Texas Hold'em (No-Limit)</h2>
                     
                     <div class="poker-table" style="position:relative; padding: 20px;">
                         
@@ -272,6 +272,8 @@
                         <div style="text-align: center; margin: 20px 0; background: rgba(0,0,0,0.5); padding: 10px; border-radius: 10px; border: 1px solid var(--primary-color);">
                             <h3 style="color: var(--primary-color); font-size: 1.5rem;">Bote Total: $<span id="texasholdem-pot">0</span></h3>
                             <div id="texasholdem-message" style="color:white; margin-top: 5px;">Haz tu Ante para sentar a los jugadores en la mesa.</div>
+                        <div id="th-info"></div><div id="th-clock"></div><div id="th-show"></div>
+                        <div id="texasholdem-log" style="white-space:pre-line; font-size:0.8rem; opacity:0.8;"></div>
                         </div>
 
                         <!-- Community Cards -->
@@ -289,8 +291,8 @@
                         
                         <!-- Controls -->
                         <div class="vpoker-controls">
-                            <div id="texasholdem-ante-area">
-                                <label>Ante (Ciega):</label>
+                            <div id="texasholdem-ante-area"><div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;"><label>Modo <select id="th-mode"><option value="0" selected>Efectivo</option><option value="10000">Torneo 10k</option><option value="50000">Torneo 50k</option><option value="100000">Torneo 100k</option></select></label><label>Bots <select id="th-level"><option value="0">Fácil</option><option value="1" selected>Medio</option><option value="2">Difícil</option></select></label><label>Por mesa <select id="th-seats"><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6" selected>6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select></label><label>Jugadores del torneo <select id="th-field"><option value="9">9</option><option value="18">18</option><option value="27" selected>27</option><option value="45">45</option><option value="90">90</option></select></label></div>
+                                <label>Ciega grande:</label>
                                 <input type="number" id="texasholdem-bet" value="50" min="10" step="10" style="width:100px;">
                                 <button id="texasholdem-deal-btn" class="action-btn" onclick="texasholdem.deal()">Tomar Asiento</button>
                             </div>
@@ -300,6 +302,7 @@
                                 <button class="action-btn" style="background:#3498db;" onclick="texasholdem.checkCall()" id="texasholdem-call-btn">Pasar / Igualar</button>
                                 <input type="number" id="texasholdem-raise" min="1" step="1" value="50" aria-label="Cantidad a subir" style="width:100px;">
                                 <button class="action-btn" style="background:#2ecc71;" onclick="texasholdem.raise()">Subir (Raise)</button>
+                                <button class="action-btn" style="background:#8e44ad;" onclick="texasholdem.raise(true)">All-In</button>
                             </div>
                         </div>
                     </div>
